@@ -5,6 +5,9 @@
    Author: DARWANZA / PEREKAYASA
    ========================================================================== */
 
+import '@astryxdesign/core/astryx.css';
+import '@astryxdesign/theme-neutral/theme.css';
+import '@astryxdesign/theme-neutral/fonts.css';
 import BpmnModeler from 'bpmn-js/lib/Modeler';
 import TokenSimulationModule from '../lib';
 import AddExporter from '@bpmn-io/add-exporter';
@@ -343,6 +346,9 @@ function initApp() {
       switchView('drawio');
     });
   }
+
+  // 2b. Muat Kartu Layanan Lokal dari apps-registry.json
+  initExternalAppsHub();
 
   if (btnBackHub) {
     btnBackHub.addEventListener('click', () => switchView('hub'));
@@ -902,6 +908,93 @@ function initApp() {
 }
 
 // Eksekusi inisialisasi aplikasi dengan verifikasi status loading dokumen
+async function initExternalAppsHub() {
+  const container = document.getElementById('external-apps-grid');
+  const drawerContainer = document.getElementById('drawer-external-apps');
+  if (!container && !drawerContainer) return;
+  try {
+    const res = await fetch('./apps-registry.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const apps = await res.json();
+    if (!Array.isArray(apps)) return;
+
+    if (container) container.innerHTML = '';
+    if (drawerContainer) drawerContainer.innerHTML = '';
+
+    for (const app of apps) {
+      if (container) {
+        const card = document.createElement('div');
+        card.className = 'hub-card active-card';
+        card.innerHTML = `
+          <div class="hub-card-header">
+            <div class="hub-card-icon" style="padding:4px;background:transparent;">
+              <img src="./assets/brand-logo.png" alt="${app.name}" style="width:100%;height:100%;object-fit:contain;border-radius:6px;" />
+            </div>
+            <span class="hub-card-badge" data-status-badge="${app.id}">Memeriksa...</span>
+          </div>
+          <div class="hub-card-title"></div>
+          <div class="hub-card-desc"></div>
+          <div class="hub-card-features"></div>
+          <div class="hub-card-action">
+            <a class="vng-btn vng-btn-primary hub-card-btn" href="${app.url}" style="text-decoration:none;justify-content:center;">
+              ${app.buttonLabel || 'Buka Aplikasi'}
+            </a>
+          </div>
+        `;
+        card.querySelector('.hub-card-title').textContent = app.name;
+        card.querySelector('.hub-card-desc').textContent = app.description || '';
+        const featEl = card.querySelector('.hub-card-features');
+        for (const feat of (app.features || [])) {
+          const row = document.createElement('div');
+          row.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span></span>`;
+          row.querySelector('span').textContent = feat;
+          featEl.appendChild(row);
+        }
+        container.appendChild(card);
+      }
+
+      if (drawerContainer) {
+        const drawerLink = document.createElement('a');
+        drawerLink.className = 'sidebar-nav-item';
+        drawerLink.href = app.url;
+        drawerLink.style.textDecoration = 'none';
+        drawerLink.title = `Buka ${app.name}`;
+        drawerLink.innerHTML = `
+          <img src="./assets/brand-logo.png" alt="${app.name}" style="width:18px;height:18px;object-fit:contain;border-radius:4px;flex-shrink:0;" />
+          <span class="drawer-app-label"></span>
+          <span class="item-badge" data-drawer-status="${app.id}">Cek...</span>
+        `;
+        drawerLink.querySelector('.drawer-app-label').textContent = app.name;
+        drawerContainer.appendChild(drawerLink);
+      }
+
+      if (app.healthUrl) {
+        fetch(app.healthUrl, { mode: 'cors' })
+          .then((r) => {
+            const ok = r.ok;
+            const text = ok ? 'Online' : 'Perlu Cek';
+            const bg = ok ? '#dcfce7' : '#fef3c7';
+            const fg = ok ? '#166534' : '#92400e';
+            document.querySelectorAll(`[data-status-badge="${app.id}"], [data-drawer-status="${app.id}"]`).forEach((b) => {
+              b.textContent = text;
+              b.style.background = bg;
+              b.style.color = fg;
+            });
+          })
+          .catch(() => {
+            document.querySelectorAll(`[data-status-badge="${app.id}"], [data-drawer-status="${app.id}"]`).forEach((b) => {
+              b.textContent = 'Offline';
+              b.style.background = '#fee2e2';
+              b.style.color = '#991b1b';
+            });
+          });
+      }
+    }
+  } catch {
+    // Abaikan jika registry belum tersedia
+  }
+}
+
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initApp);
 } else {

@@ -1,0 +1,78 @@
+/* BPMN 2.0 Canvas Grid & Dark Mode Support */
+.bpmn-canvas-grid-light {
+  background-color: #ffffff;
+  background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+}
+
+.bpmn-canvas-grid-dark {
+  background-color: #0c0e14;
+  background-image: radial-gradient(#334155 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+}
+
+.bpmn-dark .bio-theme-parent,
+.bpmn-dark.bio-theme-parent {
+  --bio-surface: #151821;
+  --bio-surface-overlay: #1e2330;
+  --bio-surface-subtle: #11141d;
+  --bio-surface-medium: #1e2330;
+  --bio-text: #f1f5f9;
+  --bio-text-subtle: #cbd5e1;
+  --bio-text-subtlest: #94a3b8;
+  --bio-border: #303747;
+  --bio-border-disabled: #1e2330;
+  --bio-primary: #818cf8;
+  --bio-primary-surface: rgba(99, 102, 241, 0.15);
+  --bio-selected-surface: #1e2330;
+  --bio-selected-text: #f8fafc;
+}
+
+.bpmn-dark .djs-palette {
+  background: #151821 !important;
+  border-color: #303747 !important;
+}
+
+.bpmn-dark .djs-palette .entry,
+.bpmn-dark .djs-palette .djs-palette-toggle {
+  color: #e2e8f0 !important;
+}
+
+.bpmn-dark .djs-palette .entry:hover {
+  color: #818cf8 !important;
+}
+
+.bpmn-dark .djs-container svg text {
+  fill: #f1f5f9 !important;
+}
+
+.bpmn-dark .djs-visual > rect,
+.bpmn-dark .djs-visual > circle,
+.bpmn-dark .djs-visual > polygon {
+  fill: #151821 !important;
+  stroke: #cbd5e1 !important;
+}
+
+.bpmn-dark .djs-visual > path,
+.bpmn-dark .djs-visual > polyline {
+  stroke: #cbd5e1 !important;
+}
+
+.bpmn-dark .bio-properties-panel {
+  background: #151821 !important;
+  color: #f1f5f9 !important;
+}
+
+.bpmn-dark .bio-properties-panel-header,
+.bpmn-dark .bio-properties-panel-group-header,
+.bpmn-dark .bio-properties-panel-entry {
+  background: #151821 !important;
+  color: #f1f5f9 !important;
+  border-color: #303747 !important;
+}
+
+.bpmn-dark .bio-properties-panel-input {
+  background: #0c0e14 !important;
+  color: #f1f5f9 !important;
+  border-color: #303747 !important;
+}

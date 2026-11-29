@@ -6,7 +6,11 @@
 
 import { BLANK_DRAWIO_XML } from './xmlValidator.js';
 
-export const DRAWIO_EMBED_URL = 'https://embed.diagrams.net/?embed=1&proto=json&configure=1&ui=min&libraries=1';
+export const DRAWIO_EMBED_URL = 'https://embed.diagrams.net/?embed=1&proto=json&configure=1&ui=min&libraries=1&dark=0';
+
+export function buildDrawioEmbedUrl() {
+  return DRAWIO_EMBED_URL;
+}
 
 // Disable diagrams.net's own AI actions in the embedded Phase 1 editor.
 export const DRAWIO_EMBED_CONFIG = {

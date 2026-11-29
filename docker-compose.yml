@@ -1,0 +1,10 @@
+services:
+  katalis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: katalis-portal
+    container_name: katalis_portal
+    restart: unless-stopped
+    ports:
+      - "80:80"

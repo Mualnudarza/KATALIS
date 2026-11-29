@@ -1,0 +1,15 @@
+[
+  {
+    "id": "resmeet-diaksi",
+    "name": "RESMEET · DIAKSI",
+    "category": "Speech-to-Text & AI MoM",
+    "description": "Transkripsi rapat berbasis Whisper large-v3-turbo GPU CUDA, basis Knowledge NLP/RAG, editor DOCX, dan mindmap diskusi otomatis tanpa login ulang.",
+    "features": [
+      "Auto-login lokal tanpa password",
+      "Transkrip AI, Editor DOCX & Mindmap"
+    ],
+    "url": "http://localhost:5173/",
+    "healthUrl": "http://localhost:8200/api/health",
+    "buttonLabel": "Buka RESMEET"
+  }
+]

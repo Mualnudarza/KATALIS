@@ -3,12 +3,13 @@
    Standard: Standalone Manual Draw.io Workspace (Phase 1)
    ========================================================================== */
 
-import { DrawioProtocolBridge, DRAWIO_EMBED_URL } from './drawioProtocol.js';
+import { DrawioProtocolBridge, buildDrawioEmbedUrl } from './drawioProtocol.js';
 import { BLANK_DRAWIO_XML } from './xmlValidator.js';
 
 export class DrawioWorkspace {
   constructor(options = {}) {
     this.options = options;
+    this.initialTheme = options.initialTheme || 'light';
     this.container = null;
     this.bridge = null;
     this.currentDiagramXml = BLANK_DRAWIO_XML;
@@ -51,7 +52,7 @@ export class DrawioWorkspace {
             <iframe
               id="drawio-embedded-iframe"
               class="drawio-iframe"
-              src="${DRAWIO_EMBED_URL}"
+              src="${buildDrawioEmbedUrl(this.initialTheme)}"
               allow="clipboard-read; clipboard-write"
               title="Editor diagram Draw.io"
             ></iframe>

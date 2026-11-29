@@ -6,43 +6,43 @@
    ========================================================================== */
 
 :root {
-  /* Color Palette - Light Mode Vengeance UI */
-  --vng-bg: #f8fafc;
-  --vng-canvas-bg: #f8fafc;
-  --vng-surface: #ffffff;
-  --vng-surface-alt: #f1f5f9;
-  --vng-surface-hover: #e2e8f0;
-  --vng-border: #e2e8f0;
-  --vng-border-subtle: #f1f5f9;
-  --vng-border-focus: #2563eb;
+  /* Color Palette - Aligned with Astryx theme-neutral (Light Mode) */
+  --vng-bg: var(--color-background-body, #f8fafc);
+  --vng-canvas-bg: var(--color-background-body, #f8fafc);
+  --vng-surface: var(--color-background-surface, #ffffff);
+  --vng-surface-alt: var(--color-background-muted, #f1f5f9);
+  --vng-surface-hover: var(--color-background-muted, #e2e8f0);
+  --vng-border: var(--color-border, #e2e8f0);
+  --vng-border-subtle: var(--color-border, #f1f5f9);
+  --vng-border-focus: var(--color-accent, #4f46e5);
 
-  --vng-primary: #2563eb;
-  --vng-primary-hover: #1d4ed8;
-  --vng-primary-glow: rgba(37, 99, 235, 0.15);
-  --vng-primary-foreground: #ffffff;
+  --vng-primary: var(--color-accent, #4f46e5);
+  --vng-primary-hover: #4338ca;
+  --vng-primary-glow: rgba(79, 70, 229, 0.14);
+  --vng-primary-foreground: var(--color-on-accent, #ffffff);
 
-  --vng-accent: #8b5cf6;
-  --vng-accent-glow: rgba(139, 92, 246, 0.15);
+  --vng-accent: var(--color-accent, #6366f1);
+  --vng-accent-glow: rgba(99, 102, 241, 0.14);
 
-  --vng-success: #10b981;
-  --vng-warning: #f59e0b;
-  --vng-danger: #ef4444;
+  --vng-success: var(--color-success, #10b981);
+  --vng-warning: var(--color-warning, #f59e0b);
+  --vng-danger: var(--color-error, #ef4444);
 
-  --vng-text-main: #0f172a;
-  --vng-text-muted: #64748b;
-  --vng-text-subtle: #94a3b8;
+  --vng-text-main: var(--color-text-primary, #0f172a);
+  --vng-text-muted: var(--color-text-secondary, #64748b);
+  --vng-text-subtle: var(--color-text-disabled, #94a3b8);
 
   --vng-radius-sm: 6px;
   --vng-radius-md: 8px;
-  --vng-radius-lg: 12px;
-  --vng-radius-xl: 16px;
+  --vng-radius-lg: 8px;
+  --vng-radius-xl: 8px;
   --vng-radius-full: 9999px;
 
-  --vng-shadow-glow: 0 0 25px rgba(37, 99, 235, 0.12);
-  --vng-shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-  --vng-shadow-dock: 0 12px 32px rgba(15, 23, 42, 0.08), 0 0 20px rgba(37, 99, 235, 0.06);
+  --vng-shadow-glow: 0 0 20px rgba(79, 70, 229, 0.10);
+  --vng-shadow-card: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+  --vng-shadow-dock: 0 8px 24px rgba(15, 23, 42, 0.08);
   --vng-transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  --vng-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --vng-font-sans: var(--font-body, 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
   --vng-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
